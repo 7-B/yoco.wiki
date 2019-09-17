@@ -7,9 +7,9 @@
 <div markdown="1">
 - Test opensource style transfer  [Deep Photo Style Transfer ](https://arxiv.org/abs/1703.07511)[(Github repo)](https://github.com/luanfujun/deep-photo-styletransfer)   
 
-> <img src="img/base1.jpg" width="200"> **+** <img src="img/suzy.png" width="150">  **=**   <img src="img/week1_suzy_result_.gif" width="150">     
+> <img src="https://github.com/7-B/yoco/blob/develop/img/base1.jpg" width="200"> **+** <img src="https://github.com/7-B/yoco/blob/develop/img/suzy.png" width="150">  **=**   <img src="https://github.com/7-B/yoco/blob/develop/img/week1_suzy_result_.gif" width="150">     
 
-> <img src="img/base2.png" width="200"> **+** <img src="img/bird.jpg" width="150">  **=**   <img src="img/week1_bird_result_.gif" width="150">     
+> <img src="https://github.com/7-B/yoco/blob/develop/img/base2.png" width="200"> **+** <img src="https://github.com/7-B/yoco/blob/develop/img/bird.jpg" width="150">  **=**   <img src="https://github.com/7-B/yoco/blob/develop/img/week1_bird_result_.gif" width="150">     
 
 
 - __문제점__ : 얼굴,피부,머리,옷,배경 등을 Segmentation시킬 필요가 있음, 노이즈 제거 등    
@@ -17,7 +17,7 @@
 - ### 회의기록    
 **1. 목표(구체적으로)**   
   - 내사진(input) -> 컬러링북(output)   
-  **Our Goal :** <img src="img/moana_raw.jpg" width="300"> **->** <img src="img/moana_converted.png" width="200"> 
+  **Our Goal :** <img src="https://github.com/7-B/yoco/blob/develop/img/moana_raw.jpg" width="300"> **->** <img src="https://github.com/7-B/yoco/blob/develop/img/moana_converted.png" width="200"> 
   - 차별점 : 그냥 선따기만 하는게 아니고, 일정한 패턴들이 폐곡선을 구성하여 시중 컬러링 북과 같은 느낌을 내는 것.   
   - GAN/Image Segmentation등 으로 1차 이미지 생성 -> Edge Detection/Denoising autoencoder 와 같은 기법으로 다듬어서 결과 이미지 생성   
 
@@ -37,7 +37,7 @@
 
 - 0824 토요일  
   - [mmdetection](https://github.com/open-mmlab/mmdetection)으로 인물/배경 분리 성공  
-  > <img src="img/segtest.jpg" width="200">   
+  > <img src="https://github.com/7-B/yoco/blob/develop/img/segtest.jpg" width="200">   
   - 자세한 알고리즘은 슬라이드에  
   - 선을 딴 이미지에다가 패턴을 합성할 때에 어떤 기술을 적용해야 하는지 의문. -> 당장은 GAN이 떠오르긴 하지만, GAN은 연속적인 명암 및 색상을 가진 fake Image를 생성하는 기술인 것 같은데, line image -> Patterned line image인 우리 프로젝트에 GAN을 이용하는것이 맞는건가?  
 
@@ -70,7 +70,7 @@
    - [sketchKeras](https://github.com/lllyasviel/sketchKeras)와 [sketch_simplification](https://github.com/bobbens/sketch_simplification)소스코드를 main.py에서 한번에 구동되도록 통합.  
    - 선따는 과정은 크게 다음과 같다.  
      - 원본이미지 -> 스케치화된 이미지 -> 노이즈제거된 선따기된 이미지  
-     <img src="img/test1.png" height="200">  
+     <img src="https://github.com/7-B/yoco/blob/develop/img/test1.png" height="200">  
    - ### **사용법**  
    Environment : Anaconda Virtual Environment  
    Python Version : Python 3.6.9 (3점대 버전이면 크게 상관없음)  
@@ -103,11 +103,7 @@
    - **sketchKeras.jpg** : raw.jpg를 sketchKeras 구동한 결과물(스케치화된 이미지).  
    - **out.png** : sketchKeras.jpg를 simplify시켜 노이즈를 제거하고 깨끗하게 만든 이미지.    
    
-   - ### 문제점  
-   <img src="img/test1.png" height="200">  
-   <img src="img/test2.png" height="200">  
-   
-   - 위 그림과 같이, 원본 사진의 해상도가 작을경우 픽셀이 깨지는 경우가 있는데, 상용화단계가 아니면 신경쓰지 않아도 될 것 같다. 
+   - ### 문제점   
    - 모델 파일(mod.h5, model_gan.t7 등)의 용량이 아주 큰데 웹에 어떻게 올리지?  
    - 좀 느리다.(10초 정도 걸림) 일단은 빠르게 구동해보려고 GPU 사용하지 않도록 세팅 되어있음.  
    
@@ -115,7 +111,7 @@
    - sketchKeras와 sketch_simplification 의 논문이나 프로젝트페이퍼, 소스코드를 자세히 읽어보고 완전이 파악한 후 커스터마이징 할 부분이 있다면 할 수 있도록 해야함.(파라미터조정, 파일입출력, 함수간의 호출 관계 등)    
    - 선딴 결과물에 패턴 입히는게 관건이고, 여기서부터가 머신러닝/딥러닝을 우리가 구현해야할 핵심적인 부분  
    - 이상적인 Patternise 계획  
-   <img src="img/patt_plan.png" height="500">   
+   <img src="https://github.com/7-B/yoco/blob/develop/img/patt_plan.png" height="500">   
    
    - Segmentation이 잘 되어야 하고, 나눠진 구역을 구분하면서 적절한 패턴을 예쁘게 입히는게 가장 중요함.  
    - 무슨 모델로 어떻게 학습해서 어떻게 적용해야하지...?  -> 고민....  
@@ -184,9 +180,9 @@
 
  - #### 0905 목요일   
       -  SketchKeras안쓰고, 그냥 openCV로 스케치생성 후 그걸 바탕으로 Simplify함(main.py 수정). 수행시간 감소.      
-      <img src="img/cvsketch.png" height="200">   
+      <img src="https://github.com/7-B/yoco/blob/develop/img/cvsketch.png" height="200">   
       
-      <img src="img/processtime.png" height="100">   
+      <img src="https://github.com/7-B/yoco/blob/develop/img/processtime.png" height="100">   
       
       
       - **TODO(분업)**  
@@ -206,7 +202,7 @@
     - **Segmentation**  
       - 준 : [Self-Correction-Human-Parsing](https://github.com/PeikeLi/Self-Correction-Human-Parsing)   
         - 한 사람에 대해 세그멘테이션 잘 됨     
-         <img src="img/seg_test.png" height="200">  
+         <img src="https://github.com/7-B/yoco/blob/develop/img/seg_test.png" height="200">  
          
         - main.py에 합치는 작업 예정  
 
@@ -226,7 +222,7 @@
         - 1.SketchKeras라는 라이브러리를 버리고(너무 무거움) 더 가벼운 openCV코드로 스케치화하는것을 구현.   
         비교 사진  
         전체수행시간 약 10초에서 3초대로 감소   
-        <img src="img/processtime.png" height="100">   
+        <img src="https://github.com/7-B/yoco/blob/develop/img/processtime.png" height="100">   
       
         - 2.Segmentation : LIP(Look Into Person) Challange 3rd한 라이브러리인 Self Correction for Human Parsing 을 사용하여 구현 성공  
           - 해당 네트워크는 Backbone으로 ResNet을 사용  
@@ -270,14 +266,14 @@
    - convert.py에서 모든 변환을 거치도록 코드 통합  
    - 사용자가 이미지를 넣으면 다음과 같이 svg 포맷으로 변환되어 화면에 출력되어 색칠 가능  
      - .svg 파일은 static/output 경로에 저장됨. potrace 사용(추후 패키지 정리 예정)  
-     <img src="img/coloring.png" height="200">    
+     <img src="https://github.com/7-B/yoco/blob/develop/img/coloring.png" height="200">    
      
  - #### **문제점**  
      - .svg변환 할때 아래처럼 선 부분에만 색칠 가능하도록 변환 되어서 수정필요함. svg 변환이 의외로 복잡.    
-     <img src="img/result.png" height="200">  
+     <img src="https://github.com/7-B/yoco/blob/develop/img/result.png" height="200">  
      
      - torch.cuda.empty_cache()했는데도 memory free가 안됨.  GPUtil 패키지로 GPU 상태 관찰 가능  
-     <img src="img/gpuleak.png" height="200">    
+     <img src="https://github.com/7-B/yoco/blob/develop/img/gpuleak.png" height="200">    
    
  - #### TODO  
    - segmentation + patternise      
